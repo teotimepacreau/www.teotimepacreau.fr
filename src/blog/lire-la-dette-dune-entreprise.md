@@ -29,47 +29,7 @@ Quand on lit la dette d'une entreprise, on peut essayer de repérer quatre point
 - de combien le résultat net est il amputé par les intérêts ?
 - quel est la trajectoire de l'entreprise depuis X années ?
 
-Nous prendrons en exemple :
-
-<div id="stock-ticker-card" style="padding: var(--rythme) calc(.5*var(--rythme)); border: 1px solid var(--txt); border-radius: var(--border-radius); max-width: max-content">
-  <div id="stock-content">Chargement...</div>
-</div>
-
-<script>
-  async function loadStock() {
-    const apiKey = apiKeyStocksFromAlphaVantage; // À obtenir gratuitement sur alphavantage.co
-    const symbol = "LOUP.PAR"; // Ou un autre symbole supporté
-    const url = `https://www.alphavantage.co/query?function=GLOBAL_QUOTE&symbol=${symbol}&apikey=${apiKey}`;
-
-    try {
-      const response = await fetch(url);
-      const data = await response.json();
-      const stockTickerData = data["Global stockTickerData"];
-
-      if (!stockTickerData || Object.keys(stockTickerData).length === 0) {
-        throw new Error("Données introuvables");
-      }
-
-      const price = parseFloat(stockTickerData["05. price"]).toFixed(2);
-      const change = parseFloat(stockTickerData["09. change"]).toFixed(2);
-      const changePercent = stockTickerData["10. change percent"].replace("%", "");
-      const isPositive = change >= 0;
-
-      document.getElementById("stock-content").innerHTML = `
-        <span style="display: block; font-weight: bold;"><a href="https://www.ldc.fr/finance">LDC</a></span>
-        <span style="display: block;">${price} EUR</span>
-        <span style="display: block;">
-          ${isPositive ? "+" : "-"}${changePercent}%
-        </span>
-      `;
-    } catch (err) {
-      document.getElementById("stock-content").innerHTML = "<span>Erreur de chargement de l'action boursière.</span>";
-      console.error(err);
-    }
-  }
-
-  document.addEventListener("DOMContentLoaded", loadStock);
-</script>
+Nous prendrons en exemple $LDC.
 
 ## Premier abord : le passif du bilan
 
@@ -153,3 +113,5 @@ Le compte de résultat fait part du "Coût de l'endettement financier", cela cor
 ## Intérêt pour l'approche d'investissement value
 
 {% citationsmarginales "BAKSHI, Sanjay. <em>Vantage Point: 8 Points of View For Evaluating a Stock</em> Extrait de l'article de blog <a href='https://fundooprofessor.wordpress.com/2011/04/24/vantage_point/'>Fundoo Professor</a>. 2026. [consulté le 8 Novembre 2026].", "en" %}Smart value investors don’t always value stocks or businesses. Rather they seek a margin of safety. They know that the question, "How is much its worth", is tougher than the question, “Is this likely to be worth a lot more than my price?”. Smart value investors keep away from making elaborate predictions. Instead, they focus on protection in the form of a margin of safety.{% endcitationsmarginales %}
+
+{% citationsmarginales "BAKSHI, Sanjay. <em>Value Investing, the Sanjay Bakshi Way 2.0</em><a href='https://www.safalniveshak.com/wp-content/uploads/2014/03/Prof.-Sanjay-Bakshi-Interview-2014-Safal-Niveshak.pdf'>Extrait de l'interview de Sanjay BAKSHI par Safal NIVESHAK</a>. 2026. [consulté le 17 Novembre 2026].", "en" %}Even in enduring moats you need a margin of safety, the source of its margin of safety can comee from the ability to grow its earnings while delivering high returns on incremental capital without need for issuance or new shares or significant debt.{% endcitationsmarginales %}

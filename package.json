@@ -18,7 +18,6 @@
     "markdown-it": "^14.1.1",
     "markdown-it-anchor": "^9.2.0",
     "markdown-it-image-figures": "^2.1.1",
-    "netlify-cli": "^27.17.0",
     "pele": "^1.12.0"
   },
   "devDependencies": {

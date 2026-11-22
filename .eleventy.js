@@ -9,8 +9,6 @@ import { feedPlugin } from "@11ty/eleventy-plugin-rss";
 import imgMagnifier from "eleventy-plugin-img-magnifier";
 import { render, PeleError } from 'pele';
 
-process.loadEnvFile();
-
 // OPENGRAPH IMAGES REQUIREMENTS
 import fs from "node:fs";
 import EleventyPluginOgImage from "eleventy-plugin-og-image";
@@ -24,7 +22,6 @@ let figoptions = {
 };
 
 export default function(eleventyConfig) {
-  const apiKeyStocksFromAlphaVantage = process.env.apiKeyStocksFromAlphaVantage
   // CREER LA COLLECTION DE POSTS
   eleventyConfig.addCollection("posts", function (collectionApi) {
     return collectionApi.getFilteredByGlob("src/blog/*.md");

@@ -1,3 +1,23 @@
+/*---VARIABLES---*/
+:root {
+  --rythme: 1rlh;
+  --step-3: clamp(1.728rem, 1.4799rem + 1.2407vw, 2.4414rem);
+  --step-2: clamp(1.44rem, 1.2615rem + 0.8924vw, 1.9531rem);
+  --step-1: clamp(1.2rem, 1.0739rem + 0.6304vw, 1.5625rem);
+  --step-0: clamp(1rem, 0.913rem + 0.4348vw, 1.25rem);
+  --step--1: clamp(0.8333rem, 0.7754rem + 0.2899vw, 1rem);
+  --step--2: clamp(0.6944rem, 0.6577rem + 0.1836vw, 0.8rem);
+  --border-radius: .3rem;
+  --bg: oklch(35.5% 13.5% 174.846);
+  --txt: #dfd6d6;
+  --accent: oklch(91.64% 0.073 77.44);
+  --shadow: oklch(10% 0 0 / 0.2);
+  --code: oklch(97% 0.005 77.44 / 0.9);
+  --btnHomepage: white;
+  --bglighten20: oklch(from var(--bg) calc(l + 10) c h / 20%);
+  --bglighten10: oklch(from var(--bg) calc(l + 10) c h / 10%);
+}
+
 /*---FONTS---*/
 @font-face {
   font-family: Inter-Variable;
@@ -28,25 +48,7 @@
   font-display: fallback;
 }
 
-/*---VARIABLES---*/
-:root {
-  --rythme: 1rlh;
-  --step-3: clamp(1.728rem, 1.4799rem + 1.2407vw, 2.4414rem);
-  --step-2: clamp(1.44rem, 1.2615rem + 0.8924vw, 1.9531rem);
-  --step-1: clamp(1.2rem, 1.0739rem + 0.6304vw, 1.5625rem);
-  --step-0: clamp(1rem, 0.913rem + 0.4348vw, 1.25rem);
-  --step--1: clamp(0.8333rem, 0.7754rem + 0.2899vw, 1rem);
-  --step--2: clamp(0.6944rem, 0.6577rem + 0.1836vw, 0.8rem);
-  --border-radius: .3rem;
-  --bg: oklch(35.5% 13.5% 174.846);
-  --txt: #dfd6d6;
-  --accent: oklch(91.64% 0.073 77.44);
-  --shadow: oklch(10% 0 0 / 0.2);
-  --code: oklch(97% 0.005 77.44 / 0.9);
-  --btnHomepage: white;
-  --bglighten20: oklch(from var(--bg) calc(l + 10) c h / 20%);
-  --bglighten10: oklch(from var(--bg) calc(l + 10) c h / 10%);
-}
+
 
 /*---RESET---*/
 /* Box sizing rules */
@@ -165,9 +167,9 @@ hr {
   outline-offset: 0.3ex;
 }
 
-/* button:focus-visible {
-  outline-offset: 0.8ex;
-} */
+svg {
+  fill: currentColor;
+}
 
 /*---COLOR PICKER THEME SWITCH---*/
 :root[data-theme='light'] {
@@ -473,23 +475,19 @@ a:hover {
   border-top: 1px solid var(--txt);
   & address {
     font-style: unset;
-    & a:first-child {
-      text-decoration: underline !important;
-      &::after{
-        content: none;
-      }
-    }
   }
   & li{
     list-style-type: none;
   }
-  & a {
-    text-decoration: none;
-    &::after {
-      content: "↗ " / "";
-      color: var(--accent);
-    }
-  }
+}
+
+
+#footer a {
+  display: flex;
+  align-items: center;
+  gap: 1ex;
+  word-break: break-all;
+  text-decoration: none;
 }
 
 #eco-index {
@@ -499,23 +497,7 @@ a:hover {
   & > * {
     flex: 0 1;
   }
-}
-
-#footer li + li, #footer address a + a {
-  margin-top: calc(0.5 * var(--rythme));
-}
-
-#footer a {
-  display: flex;
-  align-items: center;
-  gap: 1ex;
-  word-break: break-all;
-&#rss{
-    text-decoration: none;
-  }
-}
-
-#ecoindex-score {
+  & span {
   color: var(--bg);
   display: grid;
   place-items: center;
@@ -525,6 +507,9 @@ a:hover {
   aspect-ratio: 1;
   font-variation-settings: "opsz" 14, "wght" 650;
 }
+}
+
+
 
 /*---BLOG INDEX PAGE---*/
 #blog {

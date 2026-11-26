@@ -8,15 +8,15 @@
   --step--1: clamp(0.8333rem, 0.7754rem + 0.2899vw, 1rem);
   --step--2: clamp(0.6944rem, 0.6577rem + 0.1836vw, 0.8rem);
   --border-radius: .3rem;
-  --bg: oklch(35.5% 13.5% 174.846);
-  --txt: #dfd6d6;
-  --accent: oklch(91.64% 0.073 77.44);
+  --bg: light-dark(oklch(89.96% 5.17% 246.62), oklch(35.5% 13.5% 174.846)) ;
+  --txt: light-dark(oklch(35.5% 13.5% 174.846), oklch(88.33% 0.99% 17.34));
+  --accent: light-dark(oklch(0.3909 0.1144 42.02), oklch(91.64% 0.073 77.44));
   --shadow: oklch(10% 0 0 / 0.2);
-  --code: oklch(97% 0.005 77.44 / 0.9);
-  --btnHomepage: white;
-  --bglighten20: oklch(from var(--bg) calc(l + 10) c h / 20%);
-  --bglighten10: oklch(from var(--bg) calc(l + 10) c h / 10%);
+  --code: light-dark(oklch(24% 0.03 42.02 / 0.6), oklch(97% 0.005 77.44 / 0.9));
+  --bglighten20: oklch(from var(--bg) calc(l - 0.02) c h);
+  --bglighten10: oklch(from var(--bg) calc(l - 0.01) c h);
 }
+
 
 /*---FONTS---*/
 @font-face {
@@ -62,6 +62,7 @@
 
 /* Prevent font size inflation */
 html {
+  color-scheme: light dark;
   -moz-text-size-adjust: none;
   -webkit-text-size-adjust: none;
   text-size-adjust: none;
@@ -167,35 +168,17 @@ hr {
   outline-offset: 0.3ex;
 }
 
-svg {
+footer svg {
   fill: currentColor;
 }
 
-/*---COLOR PICKER THEME SWITCH---*/
-:root[data-theme='light'] {
-  --bg: #c3e2ff;
-  --txt: #1d533e;
-  --accent: #752a04;
-  --code: oklch(24% 0.03 42.02 / 0.6);
-  --spanProjets: --txt;
-  --btnHomepage: oklch(99% 0.02 30);
-}
-
-:root[data-theme='dark'] {
-  --bg: oklch(35.5% 13.5% 174.846);
-  --txt: #dfd6d6;
-  --accent: oklch(91.64% 0.073 77.44);
-  --shadow: oklch(10% 0 0 / 0.25);
-  --code: oklch(97% 0.005 77.44 / 0.9);
-  --spanProjets: var(--btnHomepage);
-  --btnHomepage: oklch(30% 0.01 77);
-}
 
 /*----TYPOGRAPHIE------*/
 
 body {
   font-size-adjust: 0.544
 }
+
 h1, h2, h3 {
   font-family: BricolageGrotesque, sans-serif;
   font-variant-numeric: oldstyle-nums;
@@ -246,6 +229,10 @@ h4, h5 {
 
 h5 {
   font-size: small;
+}
+
+h1, h2, h3, h4, h5 {
+  scroll-margin-top: var(--rythme)
 }
 
 em {
@@ -586,6 +573,7 @@ a:hover {
   align-items: unset;
   border-radius: var(--border-radius);
   gap: 0;
+  margin-bottom: var(--rythme);
 }
 
 #post-menu {
@@ -736,17 +724,27 @@ article > p > a:hover {
 
 /*TOC*/
 .table-of-content {
+  position: sticky;
+  top: var(--rythme);
   font-size: var(--step--2);
+  & > ol {
+    scroll-target-group: auto;
+  }
   & ol {
     list-style-type: none;
   }
   & a {
     text-decoration: none;
+    &:target-current{
+      padding: .25ex .5ex;
+      border-radius: .1rem;
+      background-color: var(--txt);
+      color: var(--bg);
+    }
   }
   &::before {
   font-size: var(--step--2);
-  content: "Table de contenu ↓" / "Table de contenu";
-  margin-top: calc(2 * var(--rythme));
+  content: "Sommaire";
   margin-bottom: calc(0.25 * var(--rythme));
   display: block;
   background-color: var(--txt);
